@@ -1,122 +1,287 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para Chiquilla ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #090909;
-      color: #fff;
-      font-family: Georgia, serif;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-    .container {
-      width: min(100%, 650px);
-      text-align: center;
-    }
-    .heart { color: #c8102e; font-size: 38px; }
-    .page { display: none; animation: appear .5s ease; }
-    .page.active { display: block; }
-    h1 { color: #e31b3d; font-size: 36px; }
-    p { color: #ddd; font-size: 18px; line-height: 1.8; }
-    .progress {
-      height: 3px;
-      background: #333;
-      margin: 30px 0;
-      border-radius: 5px;
-      overflow: hidden;
-    }
-    #bar {
-      height: 100%;
-      width: 0%;
-      background: #d41435;
-      transition: width .3s;
-    }
-    button {
-      background: #a80f2b;
-      color: white;
-      border: 1px solid #e33a55;
-      border-radius: 30px;
-      padding: 12px 24px;
-      margin: 8px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .3; }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Chiquilla ❤️</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --red:#c20e30;
+  --bright:#ff3657;
+  --dark:#080708;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#390914 0%,transparent 55%),
+    linear-gradient(145deg,#080708,#16080c 55%,#080708);
+  color:#fff;
+  font-family:Georgia,serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px;
+}
+.container{width:min(100%,720px);text-align:center}
+.metal{
+  background:linear-gradient(110deg,#650015,#f02a4d 18%,#87001b 34%,#ff7185 49%,#9b001d 65%,#ed2448 82%,#650015);
+  background-size:250% 100%;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:shine 5s linear infinite;
+  text-shadow:0 0 25px #d5003840;
+}
+@keyframes shine{
+  from{background-position:100% 0}
+  to{background-position:-150% 0}
+}
+.heart{
+  font-size:36px;
+  color:#ee2348;
+  text-shadow:0 0 8px #ff234c,0 0 24px #d00036;
+  margin-bottom:12px;
+}
+.page{display:none;animation:appear .5s ease}
+.page.active{display:block}
+h1{font-size:clamp(30px,7vw,49px);margin:12px 0 22px}
+h2{font-size:25px;color:#ed3553}
+p{
+  color:#e4dadd;
+  font-size:17px;
+  line-height:1.85;
+}
+.intro{
+  background:linear-gradient(145deg,#ffffff09,#8f001b12);
+  border:1px solid #b91c3a65;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 35px #a0002520,inset 0 0 25px #ffffff05;
+}
+.small{font-size:14px;color:#aa969c}
+.progress{
+  height:3px;background:#382027;
+  border-radius:9px;margin:30px 0 12px;overflow:hidden
+}
+#bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#650015,#ff3657,#ffb0bc);
+  box-shadow:0 0 12px #ff1749;
+  transition:width .35s
+}
+button{
+  background:linear-gradient(120deg,#650015,#e51d43,#80001a);
+  color:white;border:1px solid #ff637b;
+  border-radius:30px;padding:12px 23px;
+  margin:6px;font-size:15px;cursor:pointer;
+  box-shadow:0 0 16px #d4003535;
+}
+button:disabled{opacity:.25;cursor:default}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;margin-top:20px
+}
+.slot{
+  min-height:145px;border:1px dashed #a92a45;
+  border-radius:13px;background:#ffffff08;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:12px;color:#cbaeb5;
+  gap:8px;font-size:13px
+}
+.slot span{font-size:28px}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:440px){
+  .gallery{grid-template-columns:1fr 1fr}
+  p{font-size:16px}
+  .intro{padding:15px}
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <div class="heart">♥</div>
+<main class="container">
 
-    <section class="page active">
-      <h1>Para Chiquilla</h1>
-      <p>Hay recuerdos que merecen tener un lugar especial...</p>
-      <p>Y esta pequeña historia es uno de ellos.</p>
-    </section>
+<div class="heart">♥</div>
 
-    <section class="page">
-      <h1>Feliz cumpleaños, ojitos lindos 💕</h1>
-      <p>
-        Hoy celebro tu existencia, como el regalo más hermoso
-        que la vida me dio. Celebro tu nuevo año, porque significa
-        más sueños por construir, más caminos por recorrer y más
-        momentos para que rías.
-      </p>
-      <p>Que nunca te falten razones para soñar. ❤️</p>
-    </section>
+<!-- 1. INTRODUCCIÓN COMPLETA -->
+<section class="page active">
+<h1 class="metal">Para Chiquilla</h1>
+<div class="intro">
+<h2 class="metal">Feliz cumpleaños, ojitos lindos 💕</h2>
+<p>
+Hoy celebro tu existencia, como el regalo más hermoso que la vida me dio.
+Celebro tu nuevo año, porque significa más sueños por construir, más caminos por recorrer, más momentos para que rías, para que llores de emoción, para que creas con fuerza en ti.
+</p>
+<p>
+Deseo que tu mente nunca se canse de imaginar, que tu corazón nunca deje de latir con esperanza, que nunca falte en ti la magia de soñar, ni la fe para levantarte cuando todo parezca difícil.
+</p>
+<p>
+Este día no es uno cualquiera. Es una fecha especial para recordar lo afortunado que fui de coincidir contigo. Aunque la distancia a veces juegue en mi contra, no hay kilómetros suficientes para borrar los recuerdos.
+</p>
+<p>
+Gracias por existir, por los momentos compartidos, por las risas y por cada pequeño recuerdo que terminó significando tanto.
+</p>
+<p>
+Y sé que te molesta que te llame así pero para mí nunca dejaste de ser mi chiquilla a pesar de nuestras diferencias.
+</p>
+<p>
+Feliz cumpleaños. Deseo que la vida te regale cosas bonitas y que nunca dejes de perseguir tus sueños. ❤️
+</p>
+</div>
+</section>
 
-    <section class="page">
-      <h1>Mi chiquilla</h1>
-      <p>
-        sé que te molesta que te llame así pero para mí nunca
-        dejaste de ser mi chiquilla a pesar de nuestras diferencias
-      </p>
-    </section>
+<!-- 2. NUESTRA HISTORIA -->
+<section class="page">
+<h1 class="metal">Nuestra historia</h1>
+<p>Hay historias que comienzan sin que uno se dé cuenta de lo importantes que llegarán a ser.</p>
+<p>Aquí comienza nuestro pequeño recorrido por algunos de esos recuerdos.</p>
+</section>
 
-    <section class="page">
-      <h1>Un pequeño recuerdo</h1>
-      <p>
-        Esta página apenas comienza. Aquí iremos guardando
-        fotografías, videos, cartas, juegos y momentos que
-        formaron parte de nuestra historia.
-      </p>
-      <div class="heart">❤️‍🩹</div>
-    </section>
+<!-- 3. ESCUELA -->
+<section class="page">
+<h1 class="metal">Los días de escuela</h1>
+<p>Marzo, abril y aquellos días en los que poco a poco nos fuimos acercando.</p>
+<div class="gallery">
+<div class="slot"><span>📷</span>Foto de escuela 1</div>
+<div class="slot"><span>📷</span>Foto de escuela 2</div>
+<div class="slot"><span>📷</span>Foto de escuela 3</div>
+<div class="slot"><span>📷</span>Foto de escuela 4</div>
+</div>
+</section>
 
-    <div class="progress"><div id="bar"></div></div>
-    <p id="counter" style="font-size:13px;color:#888">1 / 4</p>
-    <button id="back" onclick="move(-1)" disabled>← Anterior</button>
-    <button id="next" onclick="move(1)">Siguiente →</button>
-  </main>
+<!-- 4. FOTOGRAFÍAS RANDOM -->
+<section class="page">
+<h1 class="metal">Fotografías random</h1>
+<p>Esas fotos espontáneas, las caras graciosas y los momentos que simplemente queríamos guardar.</p>
+<div class="gallery">
+<div class="slot"><span>📷</span>Recuerdo 1</div>
+<div class="slot"><span>📷</span>Recuerdo 2</div>
+<div class="slot"><span>📷</span>Recuerdo 3</div>
+<div class="slot"><span>📷</span>Recuerdo 4</div>
+</div>
+</section>
 
-  <script>
-    const pages = document.querySelectorAll('.page');
-    let current = 0;
+<!-- 5. LA FERIA -->
+<section class="page">
+<h1 class="metal">Aquella feria</h1>
+<p>Una colección de fotografías de aquel día y de esos pequeños momentos que quedaron guardados.</p>
+<div class="gallery">
+<div class="slot"><span>🎡</span>Foto de la feria 1</div>
+<div class="slot"><span>🎡</span>Foto de la feria 2</div>
+<div class="slot"><span>🎡</span>Foto de la feria 3</div>
+<div class="slot"><span>🎡</span>Foto de la feria 4</div>
+</div>
+</section>
 
-    function move(direction) {
-      pages[current].classList.remove('active');
-      current = Math.max(0, Math.min(pages.length - 1, current + direction));
-      pages[current].classList.add('active');
-      document.getElementById('back').disabled = current === 0;
-      document.getElementById('next').disabled = current === pages.length - 1;
-      document.getElementById('counter').textContent =
-        `${current + 1} / ${pages.length}`;
-      document.getElementById('bar').style.width =
-        `${((current + 1) / pages.length) * 100}%`;
-    }
-    move(0);
-  </script>
+<!-- 6. ROBLOX -->
+<section class="page">
+<h1 class="metal">¿Jugamos Roblox, chiquilla?</h1>
+<p>Nuestros avatares, paseos, partidas y todas esas tonterías que hacían divertidos nuestros ratos juntos.</p>
+<div class="gallery">
+<div class="slot"><span>🎮</span>Avatares</div>
+<div class="slot"><span>🐮</span>Moo Moo</div>
+<div class="slot"><span>🚗</span>Los paseos</div>
+<div class="slot"><span>🎨</span>Pixel art</div>
+</div>
+</section>
+
+<!-- 7. LLAMADAS -->
+<section class="page">
+<h1 class="metal">Nuestras llamadas</h1>
+<p>Conversaciones que parecían no terminar, chismes, risas, juegos y silencios que también formaban parte de aquellos ratos.</p>
+<div class="gallery">
+<div class="slot"><span>📞</span>Capturas de llamadas</div>
+<div class="slot"><span>🎥</span>Videollamadas</div>
+</div>
+</section>
+
+<!-- 8. CARTAS Y DIBUJOS -->
+<section class="page">
+<h1 class="metal">Cartas y dibujos</h1>
+<p>Palabras escritas, dibujos y pequeños detalles que terminaron convirtiéndose en recuerdos.</p>
+<div class="gallery">
+<div class="slot"><span>💌</span>Sus cartas</div>
+<div class="slot"><span>✏️</span>Sus dibujos</div>
+<div class="slot"><span>📝</span>Mis cartas</div>
+<div class="slot"><span>❤️</span>Otros recuerdos</div>
+</div>
+</section>
+
+<!-- 9. REGALOS -->
+<section class="page">
+<h1 class="metal">Pequeños detalles</h1>
+<p>Los regalos, las sorpresas y esas cosas que guardamos porque tienen una historia detrás.</p>
+<div class="gallery">
+<div class="slot"><span>🧸</span>Sus peluches</div>
+<div class="slot"><span>🌹</span>Las rosas</div>
+<div class="slot"><span>💐</span>El ramo de mandarinas</div>
+<div class="slot"><span>🎁</span>Otros regalos</div>
+</div>
+</section>
+
+<!-- 10. MAQUILLAJES -->
+<section class="page">
+<h1 class="metal">Sus maquillajes</h1>
+<p>Esos looks que me enseñabas y que también merecen un espacio en esta colección.</p>
+<div class="gallery">
+<div class="slot"><span>✨</span>Look 1</div>
+<div class="slot"><span>✨</span>Look 2</div>
+<div class="slot"><span>✨</span>Look 3</div>
+</div>
+</section>
+
+<!-- 11. VIDEOS -->
+<section class="page">
+<h1 class="metal">Momentos en video</h1>
+<p>Pequeños fragmentos de momentos que también forman parte de esta historia.</p>
+<div class="gallery">
+<div class="slot"><span>🎬</span>Video 1</div>
+<div class="slot"><span>🎬</span>Video 2</div>
+</div>
+</section>
+
+<!-- 12. MÚSICA -->
+<section class="page">
+<h1 class="metal">Nuestra música</h1>
+<p>Hay canciones que terminan guardando recuerdos sin siquiera proponérselo.</p>
+<p>Deftones · Kevin Kaarl · Latin Mafia · Ed Maverick · Humbe · Junior H</p>
+<p class="small">Después agregaremos las canciones y sus enlaces.</p>
+</section>
+
+<!-- 13. FINAL -->
+<section class="page">
+<h1 class="metal">Y para terminar...</h1>
+<p>Gracias por cada recuerdo que alguna vez compartimos.</p>
+<p>Espero que este nuevo año esté lleno de oportunidades, tranquilidad, alegrías y cosas bonitas para ti.</p>
+<div class="heart">❤️‍🩹</div>
+<p class="metal">Feliz cumpleaños, Chiquilla.</p>
+</section>
+
+<div class="progress"><div id="bar"></div></div>
+<p id="counter" class="small">1 / 13</p>
+<button id="back" onclick="move(-1)" disabled>← Anterior</button>
+<button id="next" onclick="move(1)">Siguiente →</button>
+
+</main>
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;
+function move(direction){
+pages[current].classList.remove('active');
+current=Math.max(0,Math.min(pages.length-1,current+direction));
+pages[current].classList.add('active');
+document.getElementById('back').disabled=current===0;
+document.getElementById('next').disabled=current===pages.length-1;
+document.getElementById('counter').textContent=(current+1)+' / '+pages.length;
+document.getElementById('bar').style.width=((current+1)/pages.length*100)+'%';
+}
+move(0);
+</script>
 </body>
 </html>
-
