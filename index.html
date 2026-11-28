@@ -1,1 +1,123 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Chiquilla ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090909;
+      color: #fff;
+      font-family: Georgia, serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .container {
+      width: min(100%, 650px);
+      text-align: center;
+    }
+    .heart { color: #c8102e; font-size: 38px; }
+    .page { display: none; animation: appear .5s ease; }
+    .page.active { display: block; }
+    h1 { color: #e31b3d; font-size: 36px; }
+    p { color: #ddd; font-size: 18px; line-height: 1.8; }
+    .progress {
+      height: 3px;
+      background: #333;
+      margin: 30px 0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    #bar {
+      height: 100%;
+      width: 0%;
+      background: #d41435;
+      transition: width .3s;
+    }
+    button {
+      background: #a80f2b;
+      color: white;
+      border: 1px solid #e33a55;
+      border-radius: 30px;
+      padding: 12px 24px;
+      margin: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .3; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="heart">♥</div>
+
+    <section class="page active">
+      <h1>Para Chiquilla</h1>
+      <p>Hay recuerdos que merecen tener un lugar especial...</p>
+      <p>Y esta pequeña historia es uno de ellos.</p>
+    </section>
+
+    <section class="page">
+      <h1>Feliz cumpleaños, ojitos lindos 💕</h1>
+      <p>
+        Hoy celebro tu existencia, como el regalo más hermoso
+        que la vida me dio. Celebro tu nuevo año, porque significa
+        más sueños por construir, más caminos por recorrer y más
+        momentos para que rías.
+      </p>
+      <p>Que nunca te falten razones para soñar. ❤️</p>
+    </section>
+
+    <section class="page">
+      <h1>Mi chiquilla</h1>
+      <p>
+        sé que te molesta que te llame así pero para mí nunca
+        dejaste de ser mi chiquilla a pesar de nuestras diferencias
+      </p>
+    </section>
+
+    <section class="page">
+      <h1>Un pequeño recuerdo</h1>
+      <p>
+        Esta página apenas comienza. Aquí iremos guardando
+        fotografías, videos, cartas, juegos y momentos que
+        formaron parte de nuestra historia.
+      </p>
+      <div class="heart">❤️‍🩹</div>
+    </section>
+
+    <div class="progress"><div id="bar"></div></div>
+    <p id="counter" style="font-size:13px;color:#888">1 / 4</p>
+    <button id="back" onclick="move(-1)" disabled>← Anterior</button>
+    <button id="next" onclick="move(1)">Siguiente →</button>
+  </main>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    let current = 0;
+
+    function move(direction) {
+      pages[current].classList.remove('active');
+      current = Math.max(0, Math.min(pages.length - 1, current + direction));
+      pages[current].classList.add('active');
+      document.getElementById('back').disabled = current === 0;
+      document.getElementById('next').disabled = current === pages.length - 1;
+      document.getElementById('counter').textContent =
+        `${current + 1} / ${pages.length}`;
+      document.getElementById('bar').style.width =
+        `${((current + 1) / pages.length) * 100}%`;
+    }
+    move(0);
+  </script>
+</body>
+</html>
+
